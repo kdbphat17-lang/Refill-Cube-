@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Refill - Bangkok Pfand Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Theme Colors */
+            --primary-light: #2e7d32;
+            --secondary-light: #4caf50;
+            --accent-light: #81c784;
+            --background-light: #f8fdf8;
+            --text-light: #1b5e20;
+            --card-light: #ffffff;
+            --shadow-light: rgba(46, 125, 50, 0.1);
+            
+            /* Dark Theme Colors */
+            --primary-dark: #1b5e20;
+            --secondary-dark: #2e7d32;
+            --accent-dark: #4caf50;
+            --background-dark: #0d1f0e;
+            --text-dark: #e8f5e9;
+            --card-dark: #1a2e1b;
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--background-light);
+            color: var(--text-light);
+        }
+
+        body.dark-mode {
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-light);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--shadow-light);
+        }
+
+        body.dark-mode header {
+            background-color: var(--primary-dark);
+            box-shadow: 0 2px 10px var(--shadow-dark);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary-light);
+        }
+
+        body.dark-mode nav a:hover {
+            background-color: var(--secondary-dark);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-dark) 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-light);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark-mode .btn {
+            color: var(--primary-dark);
+        }
+
+        /* Features Section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .section-title h2 {
+            color: var(--accent-dark);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .section-title p {
+            color: var(--text-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: transform 0.3s;
+        }
+
+        body.dark-mode .feature-card {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px var(--shadow-dark);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-img {
+            height: 200px;
+            background-color: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        body.dark-mode .feature-img {
+            background-color: var(--accent-dark);
+        }
+
+        .feature-content {
+            padding: 1.5rem;
+        }
+
+        .feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        body.dark-mode .feature-content h3 {
+            color: var(--accent-dark);
+        }
+
+        /* Cube Section */
+        .cube-section {
+            background-color: var(--accent-light);
+            color: white;
+        }
+
+        body.dark-mode .cube-section {
+            background-color: var(--accent-dark);
+        }
+
+        .cube-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .cube-visual {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background-color: var(--primary-light);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .cube-visual {
+            background-color: var(--primary-dark);
+        }
+
+        .cube-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .cube-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cube-features {
+            list-style: none;
+        }
+
+        .cube-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cube-features i {
+            font-size: 1.2rem;
+        }
+
+        /* Partners Section */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .partner-card {
+            background-color: var(--card-light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: transform 0.3s;
+        }
+
+        body.dark-mode .partner-card {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px var(--shadow-dark);
+        }
+
+        .partner-card:hover {
+            transform: scale(1.05);
+        }
+
+        .partner-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            color: var(--primary-light);
+        }
+
+        body.dark-mode .partner-logo {
+            color: var(--accent-dark);
+        }
+
+        /* Locations Section */
+        .locations-section {
+            background-color: var(--background-light);
+        }
+
+        body.dark-mode .locations-section {
+            background-color: var(--background-dark);
+        }
+
+        .map-container {
+            height: 400px;
+            background-color: var(--accent-light);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .map-container {
+            background-color: var(--accent-dark);
+        }
+
+        .location-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        body.dark-mode .stat-card {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px var(--shadow-dark);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .stat-number {
+            color: var(--accent-dark);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        body.dark-mode .cta-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent-dark) 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-light);
+        }
+
+        body.dark-mode .btn-outline:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-light);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        body.dark-mode footer {
+            background-color: var(--primary-dark);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .cube-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-recycle"></i>
+                <h1>The Refill</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#cube">The Cube</a></li>
+                    <li><a href="#partners">Stores</a></li>
+
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Revolutionizing Sustainability in Bangkok</h2>
+            <p>The Refill brings innovative recycling solutions to Bangkok with our smart cubes installed throughout the city. Deposit bottles, dispose of food waste, and earn rewards while helping the environment.</p>
+            <a href="#features" class="btn">Discover How It Works</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How The Refill Works</h2>
+                <p>Our smart cubes are designed to make recycling convenient and rewarding for everyone in Bangkok.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Bottle Deposit</h3>
+                        <p>Deposit your plastic and glass bottles in our specialized compartments. Each bottle is automatically counted and you receive points for your contribution.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Food Waste Disposal</h3>
+                        <p>Dispose of your food waste in our dedicated organic waste compartment. The waste is collected for composting, reducing landfill usage.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Solar Powered</h3>
+                        <p>Our cubes are equipped with solar panels, making them energy independent and environmentally friendly.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Emergency Supplies</h3>
+                        <p>Each cube contains first aid supplies for public use in case of emergencies, promoting community safety.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Reward Coupons</h3>
+                        <p>Earn coupons for 7-Eleven, Big C, and Lotus when you deposit items. The more you recycle, the more you save!</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Strategic Locations</h3>
+                        <p>Cubes are installed every 2.5km in public spaces like parks, schools, and offices, making recycling accessible to all.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cube Section -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Refill Cube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Theme Colors */
+            --primary-light: #2e7d32;
+            --secondary-light: #4caf50;
+            --accent-light: #81c784;
+            --background-light: #f8fdf8;
+            --text-light: #1b5e20;
+            --card-light: #ffffff;
+            --shadow-light: rgba(46, 125, 50, 0.1);
+            
+            /* Dark Theme Colors */
+            --primary-dark: #1b5e20;
+            --secondary-dark: #2e7d32;
+            --accent-dark: #4caf50;
+            --background-dark: #0d1f0e;
+            --text-dark: #e8f5e9;
+            --card-dark: #1a2e1b;
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--background-light);
+            color: var(--text-light);
+            padding: 20px;
+        }
+
+        body.dark-mode {
+            background-color: var(--background-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .section-title h2 {
+            color: var(--accent-dark);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .section-title p {
+            color: var(--text-dark);
+        }
+
+        /* Cube Section */
+        .cube-section {
+            background-color: var(--accent-light);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .cube-section {
+            background-color: var(--accent-dark);
+        }
+
+        .cube-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .cube-visual {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background-color: var(--primary-light);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        body.dark-mode .cube-visual {
+            background-color: var(--primary-dark);
+        }
+
+        .cube-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .image-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .cube-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .cube-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cube-features {
+            list-style: none;
+        }
+
+        .cube-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cube-features i {
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .theme-toggle {
+            color: var(--text-dark);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cube-container {
+                flex-direction: column;
+            }
+            
+            .cube-visual {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Cube Section -->
+    <section class="section cube-section" id="cube">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Refill Cube</h2>
+                <p>Our innovative cube design combines multiple sustainability features in one compact unit.</p>
+            </div>
+            <div class="cube-container">
+                <div class="cube-visual">
+                    <!-- Cube Image Template - Replace with your actual image -->
+                    <img src="DesignBoc-img.png" alt="Refill Cube Design" class="cube-image">
+                    
+                    <!-- Fallback placeholder if image doesn't load -->
+                    <div class="image-placeholder" style="display: none;">
+                        <i class="fas fa-cube"></i>
+                        <h3>Refill Cube Design</h3>
+                        <p>Image: DesignBox-img.png</p>
+                    </div>
+                </div>
+                <div class="cube-content">
+                    <h3>All-in-One Sustainability Solution</h3>
+                    <p>The Refill Cube is a compact, smart unit designed to make recycling and sustainability effortless for Bangkok residents. Installed every 2.5km in public spaces, these cubes are transforming urban sustainability.</p>
+                    <ul class="cube-features">
+                        <li><i class="fas fa-check-circle"></i> Automated bottle counting system with deposit returns</li>
+                        <li><i class="fas fa-check-circle"></i> Separate compartments for different waste types</li>
+                        <li><i class="fas fa-check-circle"></i> Solar panels for complete energy self-sufficiency</li>
+                        <li><i class="fas fa-check-circle"></i> First aid kit for public emergency use</li>
+                        <li><i class="fas fa-check-circle"></i> Secure collection drawer for waste management teams</li>
+                        <li><i class="fas fa-check-circle"></i> Digital coupon dispensing for 7-Eleven, Big C, and Lotus</li>
+                        <li><i class="fas fa-check-circle"></i> Real-time monitoring and maintenance alerts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Theme Toggle Functionality
+        // const themeToggle = document.getElementById('themeToggle');
+        // const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // Check if image loads successfully, show placeholder if not
+        document.addEventListener('DOMContentLoaded', function() {
+            const cubeImage = document.querySelector('.cube-image');
+            const placeholder = document.querySelector('.image-placeholder');
+            
+            cubeImage.onerror = function() {
+                cubeImage.style.display = 'none';
+                placeholder.style.display = 'flex';
+            };
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Partners Section -->
+    <section class="section" id="partners">
+        <div class="container">
+            <div class="section-title">
+                <h2>Stores</h2>
+                <p>We collaborate with leading businesses to make sustainability rewarding for everyone.</p>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>7-Eleven</h3>
+                    <p>Redeem your recycling points for discounts at 7-Eleven stores across Bangkok.</p>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Big C</h3>
+                    <p>Get special vouchers for Big C supermarkets when you use our recycling cubes.</p>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Lotus's</h3>
+                    <p>Exchange your recycling points for Lotus's shopping coupons.</p>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Corporate Partners</h3>
+                    <p>We work with businesses to install cubes in offices and commercial buildings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <!-- <section class="section locations-section" id="locations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cube Locations</h2>
+                <p>Find Refill Cubes throughout Bangkok in convenient locations near you.</p>
+            </div>
+            <div class="map-container">
+                <i class="fas fa-map-marked-alt"></i>
+                <span style="margin-left: 10px;">Interactive Map of Cube Locations</span>
+            </div>
+            <div class="location-stats">
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <p>Cubes Installed</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.5km</div>
+                    <p>Average Distance Between Cubes</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <p>Partner Locations</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25k+</div>
+                    <p>Active Users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Join The Refill Movement</h2>
+            <p>Whether you're an individual looking to recycle or a business interested in hosting a cube, we'd love to hear from you.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn">Find a Cube Near You</a>
+                <a href="#" class="btn btn-outline">Become a Partner</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>The Refill</h3>
+                    <p>Transforming Bangkok into a more sustainable city, one cube at a time.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-line"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">How It Works</a></li>
+                        <li><a href="#cube">The Cube</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Recycling Guide</a></li>
+                        <li><a href="#">Coupon Redemption</a></li>
+                        <li><a href="#">Cube Installation</a></li>
+                        <li><a href="#">Sustainability Report</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bangkok, Thailand</li>
+                        <li><i class="fas fa-phone"></i> +66 2 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@therefill.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 The Refill Project. All rights reserved.</p>
+            </div>
+        </div> -->
+    </footer>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to feature cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+            
+            // Observe partner cards
+            document.querySelectorAll('.partner-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
